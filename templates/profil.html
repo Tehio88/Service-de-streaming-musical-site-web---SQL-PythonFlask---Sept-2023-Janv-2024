@@ -1,0 +1,68 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{ pseudo }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}Bienvenue {{ pseudo }}{% endblock %} 
+</h1>
+
+
+{% block content %}
+    <h1>Historique du compte</h1>
+
+      <div class="bloc">
+       <h2><u>Dernières Ecoutes</u></h2>
+  
+          {% for titre in ecoutes %}
+            <p>
+              <a href="{{ url_for('morceau_detail', idmorc=titre.idmorc)}}">{{ titre.titrem }}</a> par <a href="{{ url_for('groupe_detail', idgrp=titre.idgrp) }}">{{ titre.nomscene }}</a>
+            </p>
+          {% endfor %}
+      </div>  
+
+      <div class="bloc">
+       <h2><u>Vos amis</u></h2>
+  
+          {% for ami in amis_suivis %}
+            <p><a href="{{ url_for('utilisateur_detail', pseudo=ami.pseudosuivi)}}">{{ ami.pseudosuivi }}</a></p>
+          {% endfor %}
+      </div>
+
+      <div class="bloc">
+       <h2><u>Les groupes que vous suivez :</u></h2>
+  
+          {% for groupe in groupes_suivis %}
+            <p><a href="{{ url_for('groupe_detail', idgrp=groupe.idgrp) }}">{{ groupe.nomscene }}</a></p>
+          {% endfor %}
+      </div>
+       
+
+      <div class="bloc">
+       <h2><u>Playlist(s) crée(s)</u></h2>
+          
+          {% for playlist in playlists %}
+            <div class="bloc_playlist">
+              <h3>
+                <a href="{{ url_for('playlist_detail', idplay=playlist.idplay) }}" style="color:turquoise;">{{ playlist.titrep }}</a>
+              </h3>
+              {{ playlist.descriptp }}<br>
+              ({{ playlist.type }})<br>
+              <h4>
+                <a href="{{ url_for('edition_playlist', idplay=playlist.idplay) }}">Editer</a>
+              </h4>
+              
+            </div>
+          {% endfor %}
+      
+        <p>
+          <a href="{{ url_for('creation_playlist') }}">Nouvelle Playlist</a> 
+        </p>
+    
+      </div>
+
+      <div class="bloc">
+          <a href="{{ url_for('deconnexion') }}">Se déconnecter</a>
+      </div>
+    
+    
+{% endblock %}

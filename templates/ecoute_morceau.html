@@ -1,0 +1,26 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{ morceau_ecoute[0].titrem }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}<a href="{{ url_for('morceau_detail', idmorc= morceau_ecoute[0].idmorc) }}">{{ morceau_ecoute[0].titrem }}{% endblock %} 
+</h1>
+
+
+
+{% block content %}
+
+    <div class="bloc">
+      {% if ecoute == 0 %}
+          <h2>Vous écoutez actuellement {{ morceau_ecoute[0].titrem }} !</h2>
+      {% elif ecoute == 1 %}  
+          <h2>Vous écoutez déjà {{ morceau_ecoute[0].titrem }} !</h2>
+      {% endif %}
+    </div>
+
+
+{% endblock %}
+
+
+
+

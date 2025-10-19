@@ -1,0 +1,80 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{ morceaux[0].titrem }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}{{ morceaux[0].titrem }}{% endblock %} 
+</h1>
+
+
+{% block content %}
+  
+  <div class="bloc">
+
+     <div class="bloc">
+         <a href="{{ url_for('traitement_ecoute', idmorc=morceaux[0].idmorc) }}">Ecouter</a>
+     </div>
+
+    <div>
+      <h2><u>Infos Morceau</u></h2>
+  
+          {% for i in morceaux %}
+            
+            <p>
+              {{ i.titrem }} par <a href="{{ url_for('groupe_detail', idgrp=i.idgrp) }}">{{ i.nomscene }}</a>
+            </p>
+            <p>
+              <u>Durée:</u>  {{ i.duree }} minutes
+            </p>
+            
+            {% if i.paroles %}
+            <p>
+              <u>Paroles:</u>  
+            </p>
+            
+            {{ i.paroles }}
+            {% endif %}
+
+
+          {% endfor %}
+    </div>
+
+    
+    {% if interventions %}
+        <div>
+          <h2><u>Intervention(s)</u></h2>
+      
+              {% for i in interventions %}
+                <p>
+                  <a href="{{ url_for('groupe_detail', idgrp=i.idgrp) }}">{{ i.prenom }} {{ i.noma }}</a>
+                </p>
+              {% endfor %}
+        </div>
+    {% endif %}
+
+
+    {% if playlist %}
+        <div>
+
+          <h2><u>Ajout dans une playlist</u></h2>
+
+          <form method="post" action="ajout_playlist/{{ morceaux[0].idmorc }}">
+
+          {% for i in playlist %}
+              <p>
+                <input type="checkbox" name="playlist" value="{{i.idplay}}">{{i.titrep}}
+              </p>
+          {% endfor %}
+
+          <p>
+            <button class="button-style" type="submit">Ajouter le morceau</button>
+          </p>
+
+        </form>
+
+        </div>
+    {% endif %}
+
+  </div>
+
+{% endblock %}

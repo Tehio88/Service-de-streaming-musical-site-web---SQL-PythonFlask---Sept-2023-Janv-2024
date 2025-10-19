@@ -1,0 +1,28 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{ info_playlist[0].titrep }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}{{ info_playlist[0].titrep }}{% endblock %} 
+</h1>
+
+
+{% block content %}
+  
+  <div class="bloc">
+
+
+    <h2><u>Crée par:</u>  <a href="{{ url_for('utilisateur_detail', pseudo=info_playlist[0].pseudo) }}">{{ info_playlist[0].pseudo }}</h2></a>
+    <h2>{{ info_playlist[0].descriptp }}</h2>
+    <h2><u>Playlist:</u> {{ info_playlist[0].type }}</h2>
+
+    {% for i in info_morceaux %}
+        <p>
+          <a href="{{ url_for('morceau_detail', idmorc=i.idmorc) }}">{{ i.titrem }}</a>
+        </p>
+        
+    {% endfor %}
+    
+  </div>
+
+{% endblock %}

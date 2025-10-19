@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Titre par défaut{% endblock %}</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+
+    <header>
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" class="center-image">
+        <br>
+        <h1 style="text-align:center"> {% block h1 %}Titre par défaut{% endblock %} </h1>
+    </header>
+            
+    <body>
+       
+        <nav style="text-align:center; background-color: mediumpurple;">
+            <a href="{{ url_for('accueil') }}">Accueil</a> -
+            <a href="{{ url_for('recherche') }}">Recherche</a> -
+            <a href="{{ url_for('suggestion') }}">Explorer</a> -
+            <a href="{{ url_for('connexion') }}">Mon Profil</a>
+        </nav>
+
+        <div style="text-align:center;" id="content">
+            {% block content %}{% endblock %}
+        </div>
+
+    </body>
+</html>

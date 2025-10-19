@@ -1,0 +1,34 @@
+{% extends 'heritage.html' %}
+
+{% block title %}Nouvelle Playlist - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}Création de Playlist{% endblock %} 
+</h1>
+
+{% block content %}
+  <div class="bloc">
+      <form action="{{ url_for('traitement_creation')}}" method="post">
+        
+        
+        <h2><u><label>Nom de la playlist:</label></u></h2>
+        <input type="text" required="" name="nom" placeholder="Nom de la playlist"><br>
+
+
+        <h2><u><label>Type:</label></u></h2>
+        <select name ="type">
+          <option value = public>public
+          <option value = privé>privé
+        </select>
+
+
+        <h2><u><label>Desription de la playlist:</label></u></h2>
+        <textarea name="description" rows="8" cols="50">></textarea>
+
+
+        <p>
+          <button class="button-style" type="submit">Créer la playlist</button>
+        </p>
+       </form>
+  </div>
+{% endblock %}

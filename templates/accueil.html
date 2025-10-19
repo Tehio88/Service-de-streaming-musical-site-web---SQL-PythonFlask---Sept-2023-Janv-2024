@@ -1,0 +1,47 @@
+{% extends 'heritage.html' %}
+
+{% block title %}Accueil - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}Surfez la vague musicale partout, à tout moment.{% endblock %} 
+</h1>
+
+
+
+{% block content %}
+
+  <h1>Tendances de la semaine</h1>
+
+    <div class="bloc">
+       <h2><u>Top des titres</u></h2>
+  
+      {% for titre in top_titres %}
+        <p> <a href="{{ url_for('morceau_detail', idmorc=titre.idmorc) }}">{{ titre.titrem }}</a> par  <a href="{{ url_for('groupe_detail', idgrp=titre.idgrp) }}">{{ titre.nomscene }}</a></p>
+      {% endfor %}
+    </div>
+   
+    
+    <div class="bloc">
+      <h2><u>Groupes tendances</u></h2>
+      
+      {% for groupe in top_groupes %}
+        <p><a href="{{ url_for('groupe_detail', idgrp=groupe.idgrp) }}">{{ groupe.nomscene }}</a> avec {{ groupe.abos }} abonnées</p>
+      {% endfor %}
+    </div>
+
+
+    <div class="bloc">
+      <h2><u>Nouveaux albums et singles</u></h2>
+      
+      {% for album in derniers_alb %}
+        <p>
+          <img src = "{{ url_for('static', filename = album.imgcouv) }}" width = 150 alt = "Couv_alb"><br>
+          <a href="{{ url_for('album_detail', idalb=album.idalb) }}">{{ album.intitule }}</a><br>
+          {{ album.dateparut }}<br>
+          {{ album.descripta }}<br>
+        </p>
+      {% endfor %}
+    </div>
+
+
+{% endblock %}

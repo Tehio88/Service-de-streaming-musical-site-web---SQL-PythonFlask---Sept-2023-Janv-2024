@@ -1,0 +1,55 @@
+{% extends 'heritage.html' %}
+
+{% block title %}Connexion - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}Inscription / Connexion{% endblock %} 
+</h1>
+
+
+{% block content %}
+
+  <div style="display: flex; justify-content: space-around; margin-top: 20px;" class="form-container">
+   
+
+    <!-- Bloc Création de compte -->
+    <div style="width: 45%; border: 1px solid #ccc; padding: 20px;">
+      
+      <h2>Première Connexion</h2>
+      <form action="premiere_connexion" method="post">
+        
+        <label>Pseudo :</label>
+        <input type="text" name="pseudo" required><br>
+
+        <label>Email :</label>
+        <input type="email" name="email" required><br>
+
+        <label>Mot de passe :</label>
+        <input type="password" name="mdp" required><br>
+        
+        <button class="button-style" type="submit">Créer le compte</button>
+
+      </form>
+
+    </div>
+
+    <!-- Bloc Connexion -->
+      <div style="width: 45%; border: 1px solid #ccc; padding: 20px;">
+        
+        <h2>Connexion</h2>
+        <form action="traitement_connexion" method="post">
+          
+          <label>Email :</label>
+          <input type="email" name="email" required><br>
+          
+          <label>Mot de passe :</label>
+          <input type="password" name="mdp" required><br>
+
+          <button class="button-style" type="submit">Se connecter</button>
+        
+        </form>
+      
+      </div>
+  </div>
+
+{% endblock %}

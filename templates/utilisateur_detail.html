@@ -1,0 +1,52 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{ infos_utilisateur.pseudo }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}{{ infos_utilisateur.pseudo }}{% endblock %} 
+</h1>
+
+
+{% block content %}
+  
+  <div class="bloc">
+
+    <div class="bloc">
+        {% if suit == True %}
+          <a href="{{ url_for('utilisateur_suivre', pseudosuivi=infos_utilisateur.pseudo) }}">Ne plus suivre</a>
+        {% else %}
+          <a href="{{ url_for('utilisateur_suivre', pseudosuivi=infos_utilisateur.pseudo) }}">Suivre</a>
+        {% endif %}
+    </div>
+
+    <div class="bloc">
+      <h2><u>Infos Utilisateur</u></h2>
+      
+      <h3><u>Pseudo:</u> {{ infos_utilisateur.pseudo }}</h3>
+
+      <h3><u>Email:</u> {{ infos_utilisateur.email }}</h3>
+
+      <h3><u>Date d'inscription:</u> {{ infos_utilisateur.dateinsc }}</h3>
+          
+    </div>
+
+    {% if playlists %}
+    <div class="bloc">
+       <h2><u>Playlist(s) crée(s) par {{ infos_utilisateur.pseudo }}</u></h2> 
+          
+          {% for i in playlists %}
+            <div class="bloc_playlist">
+              <h3>
+                <a href="{{ url_for('playlist_acces', idplay=i.idplay) }}">{{ i.titrep }}</a>
+              </h3>
+              <p>
+                {{ i.descriptp }}
+              </p>
+            </div>
+          {% endfor %}     
+    </div>
+    {% endif %}
+  
+  </div>
+
+{% endblock %}

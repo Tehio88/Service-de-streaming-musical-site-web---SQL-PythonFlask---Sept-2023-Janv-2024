@@ -1,0 +1,23 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{  groupe_abo[0].nomscene }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}<a href="{{ url_for('groupe_detail', idgrp=groupe_abo[0].idgrp) }}">{{  groupe_abo[0].nomscene }}{% endblock %}</a>
+</h1>
+
+
+
+{% block content %}
+
+
+    <div class="bloc">
+      {% if abonnement == 0 %}
+          <h2>Vous vous êtes abonné à {{ groupe_abo[0].nomscene }} !</h2>
+      {% elif abonnement == 1 %}  
+          <h2>Vous vous êtes désabonné de {{ groupe_abo[0].nomscene }} !</h2>
+      {% endif %}
+    </div>
+
+
+{% endblock %}

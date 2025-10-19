@@ -1,0 +1,28 @@
+{% extends 'heritage.html' %}
+
+{% block title %}Recherche - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}Recherche{% endblock %} 
+</h1>
+
+
+{% block content %}
+  
+  <div style="text-align: center; margin-top: 20px;  margin-bottom: 15px;" >
+    <h2>Veuillez entrez ci-dessous le titre, mot-clé, genre ou artiste que vous cherchez :</h2>
+    
+    <form action="{{ url_for('traitement_recherche')}}" method="post">
+      
+      <input type="text" name="recherche" required placeholder="Rechercher des titres, un genre, un artiste...">
+      <button type="submit">Rechercher</button>
+
+    </form>
+
+    {% if message %}
+      <h2>{{ message }}</h2>
+    {% endif %}
+
+  </div>
+
+{% endblock %}

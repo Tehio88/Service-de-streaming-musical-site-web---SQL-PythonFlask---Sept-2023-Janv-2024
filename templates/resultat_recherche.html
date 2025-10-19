@@ -1,0 +1,59 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{ recherche }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}Résultat(s) pour {{ recherche }}{% endblock %} 
+</h1>
+
+
+{% block content %}
+  
+  <div class="bloc">
+
+    <div>
+      <h2><u>Morceaux</u></h2>
+  
+          {% for i in morceaux %}
+            <p>
+              <a href="{{ url_for('morceau_detail', idmorc=i.idmorc) }}">{{ i.titrem }}</a>
+            </p>
+          {% endfor %}
+    </div>
+      
+    <div>
+      <h2><u>Albums</u></h2>
+  
+          {% for i in albums %}
+             <img src = "{{ url_for('static', filename = i.imgcouv) }}" width = 100 alt = "Couv_alb"><br>
+            <p>
+              <a href="{{ url_for('album_detail', idalb=i.idalb) }}">{{ i.intitule }}</a>
+            </p>
+          {% endfor %}
+
+    </div>
+
+    <div>
+      <h2><u>Groupe</u></h2>
+  
+          {% for i in groupes %}
+            <p>
+              <a href="{{ url_for('groupe_detail', idgrp=i.idgrp) }}">{{ i.nomscene }}</a>
+            </p>
+          {% endfor %}
+
+    </div>
+
+    <div>
+      <h2><u>Playlists</u></h2>
+  
+          {% for i in playlists %}
+                <p><a href="{{ url_for('playlist_acces', idplay=i.idplay) }}">{{ i.titrep }}</a> par <a href="{{ url_for('utilisateur_detail', pseudo=i.pseudo) }}">{{ i.pseudo }}</a> ({{ i.type }})</p>
+          {% endfor %}
+
+    </div>
+
+    
+  </div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{ morceaux[0].nomscene }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}Résultat(s) pour {{ morceaux[0].nomscene }}{% endblock %} 
+</h1>
+
+
+{% block content %}
+  
+  <div class="bloc">
+
+    <div class="bloc">
+        {% if abonnement == True %}
+          <a href="{{ url_for('traitement_abonnement', idgrp=idgrp) }}">Se désabonner</a>
+        {% else %}
+          <a href="{{ url_for('traitement_abonnement', idgrp=idgrp) }}">S'abonner</a>
+        {% endif %}
+    </div>
+    
+    <div>
+      <h2><u>Membre(s)</u></h2>
+  
+          {% for i in artistes %}
+            <p>
+              <h3 style="color: mediumpurple;">Infos Membre</h3>
+              <u>Prénom et Nom:</u>  {{ i.prenom }}{{ i.noma }}<br>
+              <u>Nationalité:</u>  {{ i.nationalite }}<br>
+              <u>Date de naissance:</u>  {{ i.datenaiss }}<br>
+              
+              {% if i.datedeces %}
+              <u>Date de décès:</u>  {{ i.datedeces }}<br>
+              {% endif %}
+
+              <h3>Role(s)</h3>
+              <u>Role:</u>  {{ i.nomr }}<br>
+              <u>Date d'arrivée:</u>  {{ i.datearriv }}<br>
+
+              {% if i.datedepart %}
+              <u>Date de Départ :</u> {{ i.datedepart }}<br>
+              {% endif %}
+
+            </p>
+          {% endfor %}
+
+    </div>
+
+
+    <div>
+      <h2><u>Morceaux</u></h2>
+  
+          {% for i in morceaux %}
+            <p>
+              <a href="{{ url_for('morceau_detail', idmorc=i.idmorc) }}">{{ i.titrem }}</a>
+            </p>
+          {% endfor %}
+    </div>
+      
+    <div>
+      <h2><u>Albums</u></h2>
+  
+          {% for i in albums %}
+            <p>
+            <a href="{{ url_for('album_detail', idalb=i.idalb) }}">{{ i.intitule }}</a>
+            </p>
+          {% endfor %}
+
+    </div>
+
+    
+  </div>
+
+{% endblock %}

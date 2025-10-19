@@ -1,0 +1,89 @@
+body {
+	text-align: center;
+	margin-top: 100px;
+	font-family: Georgia, serif;
+	color: white;
+  background-image: url("/static/fondecran.png");
+  background-size: cover;
+
+}
+
+.center-image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 25%;
+}
+
+nav {
+  text-align: center;
+  background-color: mediumpurple;
+  height: 60px; /* Ajustez la hauteur de la barre de navigation selon vos besoins */
+}
+
+/* Style des liens dans la barre de navigation */
+nav a {
+  display: inline-block; /* Permet de définir la largeur et la hauteur */
+  padding: 20px; /* Ajustez l'espacement interne pour augmenter la taille des liens */
+  text-decoration: none;
+  color: white;
+}
+
+a {
+  text-decoration: none;
+ color: white;
+}
+
+a:link {
+  color: white;
+}
+
+a:visited {
+  color: white;
+}
+
+a:hover {
+  color: blueviolet;
+}
+
+.form-container label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+}
+
+.button-style {
+    background-color: mediumpurple;  /* Couleur de fond violette */
+    color: white;             /* Couleur du texte en blanc */
+    border: 2px solid white;  /* Contours blancs de 2 pixels */
+    padding: 10px 20px;       /* Espacement interne du bouton */
+    text-decoration: none;    /* Supprimer la décoration du texte (souslignage) */
+    display: inline-block;    /* Permet au bouton de s'ajuster à la largeur du texte */
+    font-size: 16px;          /* Taille de la police du texte */
+    cursor: pointer;          /* Curseur de type pointeur au survol du bouton */
+}
+
+/* Styles pour le survol du bouton */
+.button-style:hover {
+    background-color: #8B008B;  /* Changement de couleur de fond violet au survol */
+}
+
+.bloc {
+    background-color: black;
+    border: 2px solid white;
+    padding: 20px; /* Ajoutez un remplissage pour créer un espace à l'intérieur de la div */
+    margin: 20px; /* Ajoutez une marge pour créer un espace autour de la div */
+}
+
+.bloc_playlist {
+    background-color: rebeccapurple;
+    border: 2px solid white;
+    padding: 20px; /* Ajoutez un remplissage pour créer un espace à l'intérieur de la div */
+    margin: 20px; /* Ajoutez une marge pour créer un espace autour de la div */
+}

@@ -1,0 +1,24 @@
+{% extends 'heritage.html' %}
+
+{% block title %}Edition Playlist - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}Edition de la playlist {{ liste_morceaux[0].titrep }}{% endblock %} 
+</h1>
+
+{% block content %}
+  <div class="bloc">
+      <form action="{{ url_for('traitement_suppression')}}" method="post">
+        
+        {% for i in liste_morceaux %}
+            <input type="checkbox" name="morceau" value="{{i.idmorc}}">{{i.titrem}}
+            <br>
+        {% endfor %}
+
+        <p>
+          <button class="button-style" type="submit">Supprimer le(s) morceau(s)</button>
+        </p>
+
+      </form>
+  </div>
+{% endblock %}

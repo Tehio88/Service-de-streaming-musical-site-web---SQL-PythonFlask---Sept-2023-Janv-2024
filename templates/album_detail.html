@@ -1,0 +1,27 @@
+{% extends 'heritage.html' %}
+
+{% block title %}{{ albums.intitule }} - The Wave{% endblock %}
+
+<h1 style="text-align:center"> 
+  {% block h1 %}{{ albums.intitule }}{% endblock %} 
+</h1>
+
+
+{% block content %}
+  
+  <div class="bloc">
+
+    <img src = "{{ url_for('static', filename = albums.imgcouv) }}" width = 200 alt = "Couv_alb"><br>
+
+    <h2><u>Date de publication:</u> {{ albums.dateparut }}</h2>
+
+    <h2>{{ albums.descripta }}</h2>
+
+    <h2><u>Morceaux:</u>
+    {% for i in morceaux %}
+    <h3> <a href="{{ url_for('morceau_detail', idmorc=i.idmorc) }}">{{ i.titrem }} </h3>
+    {% endfor %}
+    
+  </div>
+
+{% endblock %}
